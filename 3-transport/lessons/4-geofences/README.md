@@ -452,6 +452,17 @@ Earlier in this lesson you used curl to query a geofence to see if a point was l
 
 > 💁 You can find this code in the [code/functions](code/functions) folder.
 
+## Applied lab - Geofence membership boundary cases (local teaching example)
+
+To explore inclusive geofence boundaries and coordinate validation locally without Azure Maps or GPS hardware, see [applied-labs/r15-t002](applied-labs/r15-t002/README.md).
+
+- **Scope**: Uses `(latitude, longitude)` coordinates against an inclusive rectangular teaching fixture (`lat 10..20`, `lon 70..80`) with the Python 3 standard library only. This is a simplified rectangular teaching fixture, **not** a spherical-distance model, and it does not calculate real geographic distance or represent an actual GPS tracking service.
+- **Fixture and expected classifications**:
+  - `(15, 75)` → `inside`
+  - `(10, 70)` → `inside` (inclusive boundary)
+  - `(21, 75)` → `outside`
+  - `(100, 75)` → `rejected` (invalid latitude outside `-90..90`)
+
 ---
 
 ## 🚀 Challenge
