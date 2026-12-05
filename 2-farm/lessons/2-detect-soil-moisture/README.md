@@ -241,6 +241,25 @@ The graph above shows a voltage reading from a soil moisture sensor, and by foll
 
 This approach means the farmer only needs to get a few lab measurements for a field, then they can use IoT devices to measure soil moisture - drastically speeding up the time to take measurements.
 
+## Applied lab - Moisture-control hysteresis (simulated local example)
+
+To see how 10-bit ADC moisture readings (`0..1023`) can drive a stateful watering decision without rapid on/off chatter, see the local-only example in [applied-labs/r15-t001](applied-labs/r15-t001/README.md).
+
+- **Simulated behavior and scope**: Uses local integer fixtures and the Python 3 standard library only; no physical sensor, CounterFit server, relay hardware, or cloud service is used. Readings below `300` switch watering `"on"`, readings above `600` switch it `"off"`, readings in `300..600` retain the previous state, and readings outside `0..1023` are rejected.
+- **Exact invocation**:
+
+```bash
+python3 2-farm/lessons/2-detect-soil-moisture/applied-labs/r15-t001/example.py
+```
+
+- **Default fixture and expected output** (starting `"off"`):
+
+```text
+Initial state: off
+Readings: [700, 250, 400, 650]
+Watering states: ['off', 'on', 'on', 'off']
+```
+
 ---
 
 ## 🚀 Challenge
