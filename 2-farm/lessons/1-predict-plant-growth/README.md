@@ -247,6 +247,27 @@ For example, if the highest temperature for the day is 25°C, and the lowest is 
 
 Therefore the strawberries have received **8.5** GDD. Strawberries need about 250 GDD to bear fruit, so still a while to go.
 
+## Applied lab - Growing-degree calculation (simulated local example)
+
+To see how daily `(minimum, maximum)` temperatures in °C are converted to Growing Degree Days with a step-by-step state trace and invariant checks, see [applied-labs/r15-t004](applied-labs/r15-t004/README.md).
+
+- **Simulated behavior and scope**: Uses local in-memory temperature pairs and the Python 3 standard library only; no physical temperature sensor, MQTT broker, CSV server, cloud service, or trained ML model is used. Rejects invalid inputs where `minimum > maximum`.
+- **Exact invocation**:
+
+```bash
+python3 2-farm/lessons/1-predict-plant-growth/applied-labs/r15-t004/example.py
+```
+
+- **Default fixture and expected output** (`base = 10`, days `(8, 16)`, `(12, 20)`, `(2, 8)`):
+
+```text
+Base temperature: 10 C
+Day 1: min=8, max=16 | Daily GDD: 2.0 | Running Total: 2.0
+Day 2: min=12, max=20 | Daily GDD: 6.0 | Running Total: 8.0
+Day 3: min=2, max=8 | Daily GDD: 0.0 | Running Total: 8.0
+Total GDD: 8.0
+```
+
 ---
 
 ## 🚀 Challenge
