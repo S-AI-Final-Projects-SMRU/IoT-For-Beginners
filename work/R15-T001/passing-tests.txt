@@ -1,0 +1,8 @@
+Command: python3 -m unittest discover -s 2-farm/lessons/2-detect-soil-moisture/applied-labs/r15-t001 -p "test_*.py"
+Exit code: 0
+
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
