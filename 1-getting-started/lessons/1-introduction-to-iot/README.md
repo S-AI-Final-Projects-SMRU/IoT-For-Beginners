@@ -205,6 +205,23 @@ You'd be amazed by just how many IoT devices you have around you. I'm writing th
 
 All these types of devices have sensors and/or actuators and talk to the Internet. I can tell from my phone if my garage door is open, and ask my smart speaker to close it for me. I can even set it to a timer so if it's still open at night, it will close automatically. When my doorbell rings, I can see from my phone who is there wherever I am in the world, and talk to them via a speaker and microphone built into the doorbell. I can monitor my blood glucose, heart rate and sleep patterns, looking for patterns in the data to improve my health. I can control my lights via the cloud, and sit in the dark when my Internet connection goes down.
 
+## Applied lab - Sensor-message validation (simulated local example)
+
+To see how incoming JSON sensor messages (`device_id`, `timestamp`, numeric `reading`) can be validated, deduplicated, and ordered locally without cloud services or physical hardware, see [applied-labs/r15-t003](applied-labs/r15-t003/README.md).
+
+- **Simulated behavior and scope**: Uses local JSON string fixtures and the Python 3 standard library only; no physical IoT device, MQTT broker, or cloud service is used. It compares the direct validation/sorting implementation against a manually prepared expected-result table on the same fixture.
+- **Exact invocation**:
+
+```bash
+python3 1-getting-started/lessons/1-introduction-to-iot/applied-labs/r15-t003/example.py
+```
+
+- **Default fixture summary**:
+  - `A` at timestamps `2` then `1` → accepted and sorted as timestamps `1, 2`
+  - Duplicate `("A", 1)` → rejected (`duplicate`)
+  - String reading `"42"` → rejected (`invalid_reading`)
+  - Direct implementation output matches the expected-result table (`Both approaches match: True`).
+
 ---
 
 ## 🚀 Challenge
