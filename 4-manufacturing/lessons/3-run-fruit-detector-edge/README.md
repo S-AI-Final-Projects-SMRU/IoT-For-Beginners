@@ -590,6 +590,26 @@ This is the expected behavior - images are not sent to the cloud for classificat
 
 ✅ Think about ways to upload images to retrain the classifier.
 
+## Applied lab - Edge security-scenario rubric (simulated local example)
+
+To practice structuring edge-deployment security scenarios (`asset`, `threat`, `control`, `residual_risk`) locally without Azure IoT Edge or Docker, see [applied-labs/r15-t006](applied-labs/r15-t006/README.md).
+
+- **Simulated / rubric scope**: Uses three fictional scenarios and the Python 3 standard library only; no real IoT Edge device, cloud service, or trained ML model is used. Automated checks only verify required fields and a basic whole-word threat-to-control heuristic—**human review** is still required to judge explanation quality.
+- **Exact invocation**:
+
+```bash
+python3 4-manufacturing/lessons/3-run-fruit-detector-edge/applied-labs/r15-t006/example.py
+```
+
+- **Default fixture and expected output**:
+
+```text
+complete_consistent_scenario: status=pass | reasons=[]
+missing_asset_scenario: status=fail | reasons=['missing_or_empty:asset']
+unrelated_control_scenario: status=needs_human_review | reasons=['control_unrelated_to_threat']
+Baseline and refactored outputs match: True
+```
+
 ---
 
 ## 🚀 Challenge
