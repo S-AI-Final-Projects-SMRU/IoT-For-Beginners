@@ -538,6 +538,28 @@ Rather than calling LUIS from the IoT device, you can use serverless code with a
 
 1. Test the endpoint by accessing it using curl.
 
+## Applied lab - Explicit access-policy evaluation (simulated local example)
+
+To see how a local role/action/resource policy matrix evaluates allow/deny decisions with default deny, deny-over-allow precedence, and invalid-input recovery, see [applied-labs/r15-t008](applied-labs/r15-t008/README.md).
+
+- **Simulated / mock scope**: Uses an in-memory policy dictionary and local fixtures with the Python 3 standard library only; no LUIS model, Azure Functions, cloud IAM service, or physical hardware is used.
+- **Exact invocation**:
+
+```bash
+python3 6-consumer/lessons/2-language-understanding/applied-labs/r15-t008/example.py
+```
+
+- **Default fixture and expected output** (including invalid-input error and recovery on the next valid request):
+
+```text
+1. {'role': 'reader', 'action': 'read', 'resource': 'public'} -> decision=allow (explicit_allow)
+2. {'role': 'reader', 'action': 'write', 'resource': 'public'} -> decision=deny (default_deny)
+3. {'role': 'editor', 'action': 'read', 'resource': 'internal'} -> decision=deny (explicit_deny)
+4. {'role': 'guest', 'action': 'read', 'resource': 'public'} -> decision=deny (unknown_role_default_deny)
+5. {'role': 'reader', 'action': '', 'resource': 'public'} -> error: Field 'action' must be a non-empty string, got ''
+6. {'role': 'reader', 'action': 'read', 'resource': 'public'} -> decision=allow (explicit_allow)
+```
+
 ---
 
 ## 🚀 Challenge
