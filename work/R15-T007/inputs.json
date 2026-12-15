@@ -1,0 +1,6 @@
+[
+  {"device_id": "A", "timestamp": 2, "reading": 25.5},
+  {"device_id": "A", "timestamp": 1, "reading": 24.0},
+  {"device_id": "A", "timestamp": 1, "reading": 26.0},
+  {"device_id": "B", "timestamp": 1, "reading": "hot"}
+]

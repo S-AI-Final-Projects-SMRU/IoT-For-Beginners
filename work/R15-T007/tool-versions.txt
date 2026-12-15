@@ -1,0 +1,2 @@
+python3 --version: Python 3.14.8
+git --version: git version 2.54.0 (Apple Git-157)

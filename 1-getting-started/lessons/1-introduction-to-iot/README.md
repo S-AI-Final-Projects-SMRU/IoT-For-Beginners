@@ -222,6 +222,34 @@ python3 1-getting-started/lessons/1-introduction-to-iot/applied-labs/r15-t003/ex
   - String reading `"42"` → rejected (`invalid_reading`)
   - Direct implementation output matches the expected-result table (`Both approaches match: True`).
 
+## Applied lab - Sensor-message validation worked example (R15-T007)
+
+To see a worked local simulation of validating JSON IoT messages (`device_id`, `timestamp`, numeric `reading`), ordering accepted messages by `(timestamp, device_id)`, and reporting duplicate or malformed payloads, see [applied-labs/r15-t007](applied-labs/r15-t007/README.md).
+
+- **Prerequisite tools**: Python 3 standard library only (local simulation only; no physical hardware, MQTT broker, or cloud services).
+- **Exact invocation from repository root**:
+
+```bash
+python3 1-getting-started/lessons/1-introduction-to-iot/applied-labs/r15-t007/example.py
+```
+
+- **Mandatory fixture and expected output**:
+  - Inputs:
+    1. `{"device_id": "A", "timestamp": 2, "reading": 25.5}`
+    2. `{"device_id": "A", "timestamp": 1, "reading": 24.0}`
+    3. `{"device_id": "A", "timestamp": 1, "reading": 26.0}`
+    4. `{"device_id": "B", "timestamp": 1, "reading": "hot"}`
+  - Accepted (ordered by `(timestamp, device_id)`):
+    - `{'device_id': 'A', 'timestamp': 1, 'reading': 24.0}`
+    - `{'device_id': 'A', 'timestamp': 2, 'reading': 25.5}`
+  - Duplicate: `reason=duplicate_device_timestamp | raw={"device_id": "A", "timestamp": 1, "reading": 26.0}`
+  - Rejected: `reason=invalid_reading | raw={"device_id": "B", "timestamp": 1, "reading": "hot"}`
+- **Regression tests**:
+
+```bash
+python3 -m unittest discover -s 1-getting-started/lessons/1-introduction-to-iot/applied-labs/r15-t007 -p "test_*.py"
+```
+
 ---
 
 ## 🚀 Challenge

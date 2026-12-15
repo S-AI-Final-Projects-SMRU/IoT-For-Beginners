@@ -1,0 +1,18 @@
+Command: python3 1-getting-started/lessons/1-introduction-to-iot/applied-labs/r15-t007/example.py
+Exit code: 0
+
+Input JSON messages:
+  1. {"device_id": "A", "timestamp": 2, "reading": 25.5}
+  2. {"device_id": "A", "timestamp": 1, "reading": 24.0}
+  3. {"device_id": "A", "timestamp": 1, "reading": 26.0}
+  4. {"device_id": "B", "timestamp": 1, "reading": "hot"}
+
+Accepted messages (ordered by timestamp, device_id):
+  {'device_id': 'A', 'timestamp': 1, 'reading': 24.0}
+  {'device_id': 'A', 'timestamp': 2, 'reading': 25.5}
+
+Duplicate messages (first occurrence retained):
+  reason=duplicate_device_timestamp | raw={"device_id": "A", "timestamp": 1, "reading": 26.0}
+
+Rejected messages:
+  reason=invalid_reading | raw={"device_id": "B", "timestamp": 1, "reading": "hot"}
