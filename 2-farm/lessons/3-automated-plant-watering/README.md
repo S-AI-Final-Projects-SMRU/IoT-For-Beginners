@@ -278,6 +278,28 @@ Update your server code to run the relay for 5 seconds, then wait 20 seconds.
 
 > 💁 If you want to use a pump to build a real irrigation system, then you can use a [6V water pump](https://www.seeedstudio.com/6V-Mini-Water-Pump-p-1945.html) with a [USB terminal power supply](https://www.adafruit.com/product/3628). Make sure the power to or from the pump is connected via the relay.
 
+## Applied lab - Automated plant watering (offline service adapter)
+
+This local-only simulation extends the lesson with a Python 3 standard-library hysteresis controller that places the external moisture-sensor dependency behind a callable interface and supplies a deterministic in-memory adapter (`LocalMoistureAdapter`), without using physical hardware, CounterFit, or MQTT. See [applied-labs/r15-t005](applied-labs/r15-t005/README.md) for details.
+
+- **Thresholds and scope**: Readings below `300` turn watering `"on"`, readings above `600` turn it `"off"`, readings in `300..600` retain the previous state, and values outside `0..1023` are rejected (this applied-lab contract is distinct from the MQTT example's `> 450` condition above).
+- **Limitation**: This local mock does **not** verify real sensor accuracy, ADC calibration, or physical relay/pump operation.
+- **Fixture**: `[700, 250, 400, 650]` (starting `"off"`)
+- **Expected watering states**: `['off', 'on', 'on', 'off']`
+- **Exact invocation from repository root**:
+
+```bash
+python3 2-farm/lessons/3-automated-plant-watering/applied-labs/r15-t005/example.py
+```
+
+- **Expected output**:
+
+```text
+Initial state: off
+Readings: [700, 250, 400, 650]
+Watering states: ['off', 'on', 'on', 'off']
+```
+
 ---
 
 ## 🚀 Challenge
