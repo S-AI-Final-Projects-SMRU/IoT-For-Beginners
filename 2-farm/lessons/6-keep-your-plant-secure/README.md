@@ -207,6 +207,23 @@ Work through the relevant guide to connect your IoT device to the cloud using th
 * [Arduino - Wio Terminal](wio-terminal-x509.md)
 * [Single-board computer - Raspberry Pi/Virtual IoT device](single-board-computer-x509.md)
 
+## Applied lab - Sensor-message validation (simulated local example)
+
+To practice validating JSON sensor telemetry (`device_id`, `timestamp`, numeric `reading`), ordering accepted messages, and handling duplicate or malformed payloads locally, see [applied-labs/r15-t010](applied-labs/r15-t010/README.md).
+
+- **Prerequisites & scope**: Python 3 standard library only. This is a local Python simulation using fictional JSON messages—not a real device-security implementation, and not proof of hardware, X.509/SAS, or cloud security.
+- **Exact invocation from repository root**:
+
+```bash
+python3 2-farm/lessons/6-keep-your-plant-secure/applied-labs/r15-t010/example.py
+```
+
+- **Default fixture & expected output**:
+  - Inputs: `("A", 2, 512)`, `("A", 1, 480)`, `("A", 1, 495)`, `("B", 1, "dry")`, `("B", 2, 430)`
+  - Accepted (ordered by `(timestamp, device_id)`): `('A', 1, 480)`, `('A', 2, 512)`, `('B', 2, 430)`
+  - Duplicate: `reason=duplicate_device_timestamp | raw={"device_id": "A", "timestamp": 1, "reading": 495}`
+  - Rejected: `reason=invalid_reading | raw={"device_id": "B", "timestamp": 1, "reading": "dry"}`
+
 ---
 
 ## 🚀 Challenge
