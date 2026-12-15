@@ -155,6 +155,23 @@ Follow the relevant guide below to count stock using the results from the object
 * [Arduino - Wio Terminal](wio-terminal-count-stock.md)
 * [Single-board computer - Raspberry Pi/Virtual device](single-board-computer-count-stock.md)
 
+## Applied lab - Sensor-message validation & evaluation (simulated local example)
+
+To see how stock-count/sensor JSON messages (`device_id`, `timestamp`, numeric `reading`) are validated, deduplicated, ordered by timestamp, and benchmarked across three local batch sizes (`10`, `100`, `1000`), see [applied-labs/r15-t009](applied-labs/r15-t009/README.md).
+
+- **Prerequisites & scope**: Python 3 standard library only. This is a local simulation/mock using in-memory JSON strings—not a real IoT camera, Custom Vision detector, cloud service, or production ingestion system.
+- **Exact invocation from repository root**:
+
+```bash
+python3 5-retail/lessons/2-check-stock-device/applied-labs/r15-t009/example.py
+```
+
+- **Default fixture & expected output**:
+  - Inputs: `("A", 2, 7)`, `("A", 1, 8)`, `("A", 1, 6)`, `("B", 1, "seven")`
+  - Accepted (ordered): `{'device_id': 'A', 'timestamp': 1, 'reading': 8}`, `{'device_id': 'A', 'timestamp': 2, 'reading': 7}`
+  - Duplicate: `reason=duplicate_device_timestamp | raw={"device_id": "A", "timestamp": 1, "reading": 6}`
+  - Rejected: `reason=invalid_reading | raw={"device_id": "B", "timestamp": 1, "reading": "seven"}`
+
 ---
 
 ## 🚀 Challenge

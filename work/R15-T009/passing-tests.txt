@@ -1,0 +1,8 @@
+Command: python3 -m unittest discover -s 5-retail/lessons/2-check-stock-device/applied-labs/r15-t009 -p "test_*.py"
+Exit code: 0
+
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+OK
