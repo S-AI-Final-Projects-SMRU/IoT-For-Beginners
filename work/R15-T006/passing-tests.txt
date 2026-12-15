@@ -1,0 +1,8 @@
+Command: python3 -m unittest discover -s 4-manufacturing/lessons/3-run-fruit-detector-edge/applied-labs/r15-t006 -p "test_*.py"
+Exit code: 0
+
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 0.000s
+
+OK
